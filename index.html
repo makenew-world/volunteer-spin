@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volunteer Spin 3.1 • Neon Studio</title>
+<style id="css">
+*{box-sizing:border-box}body{margin:0;background:#080f22;color:#eef5ff;font:15px/1.46 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit;background:#192744;border:1px solid #334567;border-radius:9px;padding:8px 12px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#58e3ff;background:#223c65}button:disabled{opacity:.4;cursor:default}.on,.primary{background:#72eaff!important;color:#031739;border-color:#72eaff;font-weight:750}.primary{padding:11px 23px}header,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{padding:15px 3%;border-bottom:1px solid #243350;background:#0d152b}strong{font-weight:900;letter-spacing:-.04em;font-size:20px}i{font-style:normal;color:#65e7ff}small,label,.muted{color:#a9bddc;font-size:13px}.push{margin-left:auto}main{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:20px auto;width:94%;max-width:1500px}article,aside,dialog{border:1px solid #253655;background:#101b34;border-radius:18px;padding:18px;min-width:0}article{margin-bottom:14px}aside{align-self:start}h2,h3,p{margin:0 0 10px}h3{font-size:16px}hr{border:0;border-top:1px solid #2a3957;margin:15px 0}textarea{width:100%;resize:vertical}dialog{color:white;width:min(660px,96vw)}dialog::backdrop{background:#020518ce}details{margin:10px 0}summary{cursor:pointer;color:#84e4ff}#preview{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #334a84;margin:13px 0}.studio{container-type:size;width:100%;height:100%;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 89%,#286fff,transparent 53%),linear-gradient(#010923,#092173 68%,#010838 79%,#132eb3 81%,#020834 85%,#1042b4);font-family:Arial,sans-serif;color:white}
+.studio:before,.studio:after{content:'';position:absolute;inset:0;background:conic-gradient(from 155deg at 42% -14%,transparent 8deg,#3bcaff80 20deg,transparent 31deg,#156aff66 50deg,transparent 64deg),linear-gradient(90deg,transparent 3%,#8462ff 4%,#2959fc55 5%,transparent 7%,transparent 14%,#229effaa 15%,transparent 16%);mask-image:linear-gradient(transparent 5%,black 34%,black 75%,transparent 81%)}.studio:after{transform:scaleX(-1)}.floor{position:absolute;left:11%;width:78%;height:14%;bottom:3%;border-radius:50%;box-shadow:0 -0.5cqh 1cqh cyan,0 0 4cqh #79ceff,inset 0 0 5cqh #4f76ff;background:#111c69a1}
+.brand{position:absolute;top:3%;left:3%;right:3%;display:flex;justify-content:space-between;font-weight:900;font-size:min(3.4cqh,3cqw);z-index:2}.brand b:before{content:'Ⅴ';font-size:4cqh;color:#68edff;margin-right:1cqw}
+.wheel{width:min(77cqh,78cqw);aspect-ratio:1;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 1cqh white,0 0 3cqh cyan;border:.7cqh solid #6dfaff;z-index:2}.disc{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -18deg,#dbbeff 0 .22deg,#9100ec .22deg 36deg,#eacbff 36deg 36.22deg,#380695 36.22deg 72deg);box-shadow:inset 0 0 3cqh #050848,inset 0 0 11cqh #3c13ec99}.disc span{position:absolute;transform:translate(-50%,-50%) rotate(var(--counter,0deg));font-weight:900;font-size:min(8cqh,8cqw);text-shadow:0 .4cqh 1cqh #281c82}.hub{position:absolute;inset:35%;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#44eaff,#006be7 24%,#001065 64%,#04ccff);box-shadow:0 0 0 .4cqh white,0 0 0 1cqh cyan,0 0 3cqh 1cqh #0039bf;font-size:min(5cqw,5cqh);font-weight:900;cursor:pointer}.pointer{position:absolute;top:-6%;left:44%;width:12%;height:12%;filter:drop-shadow(0 0 1cqh cyan);z-index:4}.pointer:before{content:'';display:block;height:100%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(white,#00e7ff,white)}.cue{position:absolute;left:0;right:0;bottom:2%;font-size:4cqh;z-index:3;font-weight:700}.quiet{background:radial-gradient(ellipse at top,#152b68,#040920 80%)}.quiet:after,.quiet:before{display:none}.core{width:95%;display:grid;justify-items:center;gap:3cqh;margin-top:5cqh;font-size:4cqh}.role{font-size:min(6.5cqh,5.5cqw);font-weight:800;line-height:1.1}.ring{width:min(47cqh,65cqw);aspect-ratio:1;border-radius:100%;display:grid;place-items:center;background:conic-gradient(var(--t) var(--v),#213664 0)}.ring b{background:#081333;border-radius:100%;width:95%;height:95%;display:grid;place-items:center;font:800 min(13cqh,15cqw) Arial;font-variant-numeric:tabular-nums}.lesson{font-size:min(3.7cqh,3cqw);text-align:left;width:86%;line-height:1.45}.lesson p{margin:1.4cqh 0}.score button{flex:1;padding:7px 3px}.score{gap:5px;margin:5px 0 10px}.tag{font-size:11px;letter-spacing:2px;color:#77e5ff;font-weight:800}.check label{display:block;font-size:14px}.check input{accent-color:cyan}#warn{color:#ffbd7c}@media(max-width:880px){main{grid-template-columns:1fr}}
+button,input,select{min-height:44px;touch-action:manipulation}body{background:radial-gradient(ellipse at top left,#17235a,transparent 50%),#080e20}header{position:relative}.match{padding:12px;background:#08152c;border-radius:12px;margin:10px 0}.match input{font-size:16px;width:100%}#choices{max-height:210px;overflow:auto}#choices button{display:block;width:100%;margin-top:5px;text-align:left}.amber{color:#ffc676}.tag{letter-spacing:1.2px}.big{font-size:20px;font-weight:800}#project{display:none}body.showing>header,body.showing>main,body.showing>dialog{display:none!important}body.showing #project{display:flex;position:fixed;inset:0;flex-direction:column;background:#030922}#screen{flex:1;min-height:0}#bar{padding:8px 14px;justify-content:center;background:#071333}#bar button{font-size:14px}#bar b{font-variant-numeric:tabular-nums;color:#82eaff}.studio .cue{font-size:3.2cqh}.score button{min-height:44px}#manage button{margin:3px}dialog{max-height:90dvh;overflow:auto}#picker{width:100%;margin:10px 0}.check label{padding:4px}#notice{color:#ffd17a}.hero{background:linear-gradient(100deg,#1a3885,#56259b);border-color:#9264ff}#savebox{position:fixed;bottom:2%;right:3%;background:#183259;border:1px solid #77dfff;border-radius:12px;padding:14px;z-index:9}body.showing #savebox{display:none}#savebox a{color:#fff}
+@media(min-width:880px) and (max-width:1190px){main{width:97%;gap:10px;grid-template-columns:1fr 1.15fr}article,aside{padding:12px}.check{display:grid;grid-template-columns:1fr 1fr}header{padding:10px}.score button{padding:4px}}
+</style>
+<header><strong><i>Ⅴ</i> VOLUNTEER SPIN</strong><small>English II / Unit 1 · v3.1</small><div class="push row" id="tabs"></div><button class=hero onclick="present()">▣ Present · ต่อสาย</button><button onclick="openScreen()">2nd window</button><button onclick="setup()">Sections & files</button></header>
+<div id=project><div id=screen></div><div class=row id=bar></div></div><main><div><article><div class="row"><div class="tag" id="label"></div><small class="push" id="linkState"></small></div><div id="preview"></div><div class="row" id="controls"></div><hr><div class="row"><label><input type=checkbox id="sound" checked> Sound</label><small id="status"></small><button class="push" onclick="full()">Full screen ↗</button></div><div id="warn"></div></article><article id="info"></article></div><aside id="side"></aside></main>
+<dialog id="files"><button style="float:right" onclick="$('files').close()">Close</button><h2>Sections & files</h2><button onclick="removeLocal()">Clear device data</button><p class=muted>เลือกห้องก่อนต่อสาย • เลขรอบสอบแยกจากเลขที่นักศึกษา</p><div id="manage"></div><hr>
+<button class=primary onclick="$('classes').click()">Load Classes.json</button><input hidden id=classes type=file accept=".json,application/json"> <button onclick="$('json').click()">Load results</button><p class=muted>โหลดผลจากไฟล์ Backup (.json) เป็นสำเนาใหม่ • Excel สำหรับรายงาน</p>
+<hr><h3>New section</h3><div class="row"><input id="sec" placeholder="Section name"><button onclick="createGroup()">Create</button></div><p class="muted">เริ่มห้องเปล่าได้ทันที • ไม่จำกัดรอบ • เลือกรายชื่อจากห้องอื่นได้</p>
+<div class="row"><button onclick="template()">↓ Excel template</button><button onclick="$('xlsx').click()">Import .xlsx</button><input type=file hidden id=xlsx accept=".xlsx"></div><small>First sheet • No. / Student ID / Student Name / Section • one section per file</small>
+<hr><div class="row"><button onclick="backup()">↓ Backup all (.json)</button><button onclick="$('json').click()">Restore copy</button><input hidden type=file id=json accept=".json"></div><p class=muted>เก็บข้อมูลในเบราว์เซอร์เครื่องนี้ ควรสำรองหลังสอบทุกคาบและก่อนย้ายไฟล์ ใช้ข้อมูลบนเครื่องส่วนตัวที่มีรหัสผ่าน</p></dialog>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const jobs=[
+['Elderly Care Assistant','🫶','visit older people who live alone','regular visits help them feel less lonely','patience','give people time to tell their stories','read a letter aloud to a neighbour who has poor eyesight','older residents stay connected with others','listen without interrupting','companionship • การมีเพื่อนอยู่ด้วย'],
+['Child Care Assistant','🧸','help children play and learn safely','young children need attention','creativity','make games that everyone can enjoy','use coloured cards to teach a group how to count','families have a safe place for their children','explain ideas in simple words','supervision • การดูแลอย่างใกล้ชิด'],
+['Hospital Volunteer Assistant','🏥','help visitors find their way around a hospital','large buildings can be confusing','clear communication','give short and accurate directions','walk with a visitor to the right waiting room','patients and families feel less worried','stay calm in busy places','directions • การบอกทาง'],
+['Animal Shelter Assistant','🐾','clean animal shelters and care for pets','animals need a safe place to live','teamwork','share daily tasks with other volunteers','wash water bowls while a partner prepares food','local shelters can care for more animals','take responsibility for a daily routine','shelter • สถานพักพิง'],
+['Audiobook Narrator Volunteer','🎙️','record books for people who find reading print difficult','everyone deserves access to stories','clear pronunciation','make each word easy to understand','pause between speakers in a short story','more people can enjoy books on their own','control my voice and speaking speed','narrator • ผู้บรรยาย'],
+['Volunteer Teacher','📚','help students with their schoolwork','some children need extra practice','patience','explain a difficult idea more than once','use fruit to show how to divide things equally','children get free learning support','plan a lesson and speak to a group','extra practice • การฝึกเพิ่มเติม'],
+['International Student Buddy','🌏','welcome students from other countries','moving to a new country can be difficult','active listening','understand what new students need','show a new student how to find the campus bus','students from different countries feel welcome','see daily life from another point of view','settle in • ปรับตัวเข้ากับที่ใหม่'],
+['Sports Coach Assistant','⚽','help a coach run sports activities','beginners need support to join in','leadership','organise players into small teams','demonstrate a simple passing exercise for new players','more children enjoy being active together','give useful feedback to others','warm-up • การอบอุ่นร่างกาย'],
+['Art Workshop Assistant','🎨','prepare art materials and help people make art','beginners may be afraid to try','creativity','show several ways to use the same materials','turn old magazines into colourful pictures with children','neighbours can meet and share ideas','work with people of different ages','materials • วัสดุ'],
+['Museum/Tourist Attraction Tour Guide','🏛️','show visitors around local attractions','visitors want to understand local history','storytelling','make facts interesting and easy to remember','use an old photo to explain how a market has changed','people learn to value local culture','speak confidently in front of a group','heritage • มรดกทางวัฒนธรรม']]
+const questions=['What do you do? Why is it important?','What skills do you need? How do they help?','How does your work help the community?','What do you learn or gain?']
+function lesson(n,k){
+const [role,icon,a,b,c,d,e,f,g,h]=jobs[n],cap=x=>x[0].toUpperCase()+x.slice(1)
+let article=/^[AEIO]/.test(role)?'an ':'a ';let lines=[questions,[h,cap(c),'My job is to … because …','I need … so I can …','For example, …','This helps … • I learn to …'],['I am '+article+role.toLowerCase().replace('museum/tourist attraction tour guide','museum guide')+'. I '+a+'. This is important because '+b+'.','I need '+c+'. It helps me '+d+'. For example, I can '+e+'.','My work means that '+f+'. Even small actions can make a difference.','I also learn to '+g+'. I can use this skill at university and in my future job.'],['As '+article+role.toLowerCase().replace('museum/tourist attraction tour guide','museum guide')+', I '+a+'. This work matters because '+b+'.','One skill I rely on is '+c+', which helps me '+d+'. For instance, I might '+e+'.','With this support, '+f+'. When volunteers work together, they can reach more people in the neighbourhood.','Personally, I learn to '+g+'. I can put this into practice when I work on group projects with my classmates.']][k]
+return lines.map((s,i)=>'<p><i>0'+(i+1)+'</i>　'+s+'</p>').join('')}
+const modes=['Learn','Practice','Exam'],rub=['Fluency & Delivery','Overall Accuracy','Pronunciation','Content'],max=[3,3,2,2],types=['Standard','Off-topic with effort','Reading / unauthorised aid','Absent','Pending'],pages=['Questions','Language','A2 example','B1 example']
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function group(title,rows){let ids=shuffle(jobs.map((_,i)=>i)),pool=shuffle(rows.map((_,i)=>ids[i%10]));return {title,pos:0,rows:rows.map(([id,name],i)=>({id,name,n:pool[i],points:[null,null,null,null],check:[],type:0,note:'',state:'Ready'}))}}
+let db={index:0,groups:[]},key='neonSpinLocalV3',mode=0,phase='Ready',n=0,screenWin=null,tab=0,hints=false,angle=0,paused=false,left=0,endAt=0,start=0,ctx,prevTick,live=false
+const libraryData=[]
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+if(!db.groups.length&&libraryData.length)db.groups=libraryData.map(([title,rows])=>fromList(title,rows))
+
+function fresh(){return group('',[['','']]).rows[0]}
+function fromList(title,list){return {title,list,pos:0,rows:[fresh()],flex:true}}
+function empty(r){return r.state==='Ready'&&!r.drawn&&!r.stamp&&r.person==null&&!r.id&&!r.name&&!r.nick&&!r.note&&!r.type&&!r.check.some(Boolean)&&r.points.every(x=>x==null)}
+function migrate(g){
+if(!g.flex){
+while(g.rows.length>g.pos+1&&empty(g.rows[g.rows.length-1]))g.rows.pop()
+g.flex=true
+}
+g.rows.forEach(r=>{if(r.person!=null&&!r.home){r.home=g.title;r.homeNo=g.list[r.person][3]}})
+return g}
+db.groups.forEach(migrate)
+function uniqueTitle(title){let name=title,i=1;while(db.groups.some(g=>g.title===name))name=title+' ('+(++i)+')';return name}
+function history(g){
+let all=[]
+for(let h of db.groups)if(h.batch===g.batch)h.rows.forEach((r,i)=>{if(!empty(r))all.push({h,r,i})})
+return all.sort((a,b)=>(a.r.stamp||'~').localeCompare(b.r.stamp||'~')||a.i-b.i)}
+function identity(r){return r.person==null?'':JSON.stringify([r.home,r.person,r.id,r.name,r.nick||''])}
+function attempts(g){let counts=new Map(),nums=new Map()
+for(let {r} of history(g)){let k=identity(r);if(k&&r.drawn){counts.set(k,(counts.get(k)||0)+1);nums.set(r,counts.get(k))}}
+return nums}
+function drawRole(g,r){
+let counts=jobs.map(()=>0),seen=jobs.map(()=>0)
+for(let x of g.rows)if(x.drawn)counts[x.n]++
+if(r.person!=null)for(let {r:x} of history(g))if(x.drawn&&identity(x)===identity(r))seen[x.n]++
+let pool=shuffle(counts.map((_,i)=>i))
+return pool.sort((a,b)=>counts[a]-counts[b]||seen[a]-seen[b])[0]}
+function addRound(repeat=false){
+if(busy())return
+let g=G(),r=R()
+if(!repeat&&empty(r))return selectStudent(g.pos)
+let i=g.rows.findIndex((x,j)=>j>g.pos&&empty(x))
+if(i<0)i=g.rows.push(fresh())-1
+if(repeat&&r.person!=null)for(let k of ['id','name','nick','person','home','homeNo'])g.rows[i][k]=r[k]
+selectStudent(i)}
+
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{$('warn').textContent='Autosave unavailable. Back up before closing.'}}
+const G=()=>db.groups[db.index],R=()=>G()?.rows[G().pos],busy=()=>['Spin','Reveal','Prepare','Speak'].includes(phase),display=()=>screenWin&&!screenWin.closed,targets=()=>[...(showing?[$('screen')]:[]),$('preview'),...(display()?[screenWin.document.getElementById('show')]:[])].filter(Boolean)
+function openScreen(){
+if(display()){screenWin.focus();return}
+screenWin=window.open('','_blank','popup,width=1100,height=680')
+if(!screenWin)return alert('Allow pop-ups, then try again.')
+let d=screenWin.document;d.title='Volunteer Spin • Student';d.head.innerHTML='<style>'+$('css').textContent+'body{height:100vh;overflow:hidden}#show{height:100%}</style>';d.body.innerHTML='<div id="show"></div>'
+d.ondblclick=()=>d.documentElement.requestFullscreen?.();d.onkeydown=keys;paint()
+}
+function full(){if(!display())openScreen();else screenWin.document.documentElement.requestFullscreen?.().catch(()=>alert('Double-click the student screen to go full screen.'))}
+function tone(hz,len=.09){if(!$('sound').checked||!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.065,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+len);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+len)}
+function wheel(){return '<div class=floor></div><div class=wheel><div class=pointer></div><div class=disc>'+jobs.map((j,i)=>'<span style="left:'+(50+35*Math.sin(i*Math.PI/5))+'%;top:'+(50-35*Math.cos(i*Math.PI/5))+'%">'+String(i+1).padStart(2,'0')+'</span>').join('')+'</div><div class=hub>SPIN</div></div><div class=cue>'+(phase==='Reveal'?'Role '+String(n+1).padStart(2,'0'):phase==='Spin'?'Good luck!':mode===2&&!G()?'Welcome': 'Tap SPIN to start')+'</div>'}
+function paint(){
+let w=['Ready','Spin','Reveal'].includes(phase),timed=['Prepare','Speak'].includes(phase),body=''
+if(w)body=wheel()
+else if(phase==='Study')body='<div class=core><div class=role>'+jobs[n][1]+' '+jobs[n][0]+'</div><div class=lesson>'+lesson(n,tab)+'</div></div>'
+else if(timed)body='<div class=core><i>'+(paused?'PAUSED':phase==='Prepare'?'PREPARE':'SPEAK NOW')+'</i><div class=role>'+jobs[n][0]+'</div><div class=ring><b></b></div>'+(mode===1&&hints?'<div style="font-size:3.4cqh">Job & importance　•　Skills　•　Community　•　Personal benefits</div>':'')+'</div>'
+else body='<div class=core><div class=role>'+(phase==='Done'?'Time’s up!':'Thank you!')+'</div>Thank you for sharing.</div>'
+for(let t of targets()){t.innerHTML='<div class="studio '+(w?'':'quiet')+'"><div class=brand><b> VOLUNTEER SPIN</b><span>English II / Unit 1 · v3.1</span></div>'+body+'</div>';if(w){t.querySelector('.hub').onclick=spin;if(phase==='Reveal')t.querySelectorAll('.disc span')[n].style.cssText+=';color:#fff9a8;text-shadow:0 0 2cqh #fff'}}
+updateVisual()
+}
+function updateVisual(){for(let t of targets()){let d=t.querySelector('.disc'),ring=t.querySelector('.ring');if(d){d.style.transform='rotate('+angle+'deg)';d.style.setProperty('--counter',-angle+'deg')};if(ring){let s=Math.ceil(left/1000);ring.style.setProperty('--v',left/(phase==='Prepare'?300:600)+'%');ring.style.setProperty('--t',phase==='Prepare'?'#67bcff':s>15?'#45ebd4':s>5?'#ffcf65':'#ff9556');ring.firstChild.textContent=s===60?'01:00':'00:'+String(s).padStart(2,'0')}}}
+function keys(e){if(showing&&e.key==="Escape"){leave();return}if(e.code==='Space'&&!e.repeat&&!e.target.closest('input,select,textarea,button,summary')&&!$('files').open&&phase==='Ready'){e.preventDefault();spin()}}
+document.onkeydown=keys
+function spin(direct=false){
+if(phase!=='Ready'||mode===2&&(!R()||R().state!=='Ready'))return
+try{ctx=ctx||new AudioContext();ctx.resume()}catch{}
+if(mode===2&&!R().drawn)R().n=drawRole(G(),R())
+n=mode===2?R().n:direct===true?n:Math.floor(Math.random()*10)
+if(mode===2){R().stamp=R().stamp||new Date().toISOString();R().drawn=true;R().state='Started';save()}
+phase='Spin';start=performance.now();angle=0;prevTick=0;paused=false;tab=0;render()
+if(direct===true)reveal()
+}
+function reveal(){tone(820,.4);if(!mode)phase='Study';else{phase='Prepare';left=30000;endAt=performance.now()+left;if(mode===2){R().state='Prepare';save()}}render()}
+function pause(){if(paused)endAt=performance.now()+left;else left=Math.max(0,endAt-performance.now());paused=!paused;render()}
+function finish(){phase='Done';paused=false;if(mode===2){R().state='Done';save()}tone(510,.5);render()}
+setInterval(()=>{
+let now=performance.now()
+if(phase==='Spin'){let p=Math.min(1,(now-start)/4300);angle=(1800+(360-n*36)%360)*(1-Math.pow(1-p,4)*(1+4*p));let tick=Math.floor((angle+18)/36);if(tick!==prevTick){tone(420,.045);prevTick=tick}updateVisual();if(p>=1){phase='Reveal';setTimeout(reveal,650)}}
+else if(!paused&&['Prepare','Speak'].includes(phase)){left=Math.max(0,endAt-now);if(!left){if(phase==='Prepare'){phase='Speak';left=60000;endAt=now+left;tone(1040,.4);if(mode===2){R().state='Speak';save()}render()}else finish()}else updateVisual()}
+},20)
+setInterval(()=>{$('linkState').textContent=display()?'● Display connected':'Single screen'},500)
+function button(txt,action,on=false,disabled=false){return '<button '+(disabled?'disabled ':'')+'class="'+(on?'on':'')+'" onclick="'+action+'">'+txt+'</button>'}
+function reset(){phase='Ready';angle=0;tab=0;paused=false;render()}
+function change(m){if(busy())return;mode=m;reset();if(m===2){selectStudent(G()?.pos||0);setup()}}
+function selectStudent(i){if(busy()||!G())return;G().pos=+i;n=R().n;phase=R().state==='Ready'?'Ready':R().state==='Done'?'Done':'Saved';angle=0;paused=false;save();render()}
+function render(){if(showing){paint();presentBar();return}
+let exam=mode===2,r=R(),g=G(),ready=phase==='Ready',run=phase==='Prepare'||phase==='Speak'
+$('tabs').innerHTML=modes.map((x,i)=>button(x,'change('+i+')',mode===i,busy())).join('')
+$('label').textContent=modes[mode]+'   /   '+phase
+$('status').textContent=exam?'Balanced shuffle • 30 + 60 sec':'Practice data is not saved'
+$('controls').innerHTML=ready?button('▶ Spin','spin()',true,exam&&!r):run?button(paused?'Resume':'Pause','pause()',true)+button('End round',"if(confirm('End this round now?'))finish()"):['Spin','Reveal'].includes(phase)?'Spinning…':exam?'Review the score on this screen.':button('New spin','reset()',true)
+if(!exam){
+$('info').innerHTML='<h3>Volunteer roles</h3><div class=row><select id=job onchange="n=+this.value" '+(busy()||!ready?'disabled':'')+'>'+jobs.map((x,i)=>'<option value='+i+' '+(n===i?'selected':'')+'>'+(i+1)+' · '+x[0]+'</option>').join('')+'</select>'+button(mode?'Start selected':'Show selected','spin(true)',false,!ready)+'</div>'+(mode?'<p><label><input type=checkbox '+(hints?'checked':'')+' onchange="hints=this.checked;paint()"> Show prompts during practice</label></p>':'')
+let visible=phase==='Study'||phase==='Done'
+$('side').innerHTML='<div class=tag>TEACHER GUIDE　/　A2–B1</div><h2>'+(visible?jobs[n][0]:mode?'Try a timed round':'Build a one-minute talk')+'</h2>'+(visible?'<div class=row>'+pages.map((x,i)=>button(x,'showTab('+i+')',tab===i)).join('')+'</div><hr>'+lesson(n,tab)+'<hr><small>Shown on the student display. Use your own examples.</small>':lesson(0,0)+'<hr><p>Give one specific example. Connect your ideas with <i>because</i>, <i>for example</i> and <i>so</i>.</p><small>เลือก Spin เพื่อสุ่ม หรือเลือกหัวข้อใต้จอ • ดับเบิลคลิกจอนักศึกษาเพื่อขยายเต็มจอ</small>')
+}else if(!g){$('info').innerHTML='Create a section to start.';$('side').innerHTML=button('Set up class','setup()',true)}
+else{
+$('info').innerHTML=examInfo(g,r)
+scorePanel()}
+paint()
+}
+function showTab(i){tab=i;phase='Study';render()}
+function total(r){return r.type===1?1:r.type===2?0:r.type||r.points.some(x=>x===null)?null:r.points.reduce((a,b)=>a+b,0)}
+function scorePanel(){
+let r=R(),t=total(r)
+$('side').innerHTML='<div class=tag>PRIVATE　/　ASSESSMENT</div><h2>'+esc(r.name||r.nick||r.id||ticket(G().pos)+' · Match later')+'</h2><p><i>'+(!r.drawn||phase==='Spin'?'Awaiting spin':jobs[r.n][0])+'</i></p>'+
+(['Started','Speak','Prepare'].includes(r.state)&&!busy()?button('Restart same role after interruption','restart()'):'')+
+'<div class=row><select onchange="R().type=+this.value;dirty();save();scorePanel()">'+types.map((x,i)=>'<option value='+i+' '+(i===r.type?'selected':'')+'>'+x+'</option>').join('')+'</select><strong class=push>'+(t===null?'—':t)+' / 10</strong><small>'+(t===null?'—':t/2)+' / 5</small></div><hr>'+
+(!r.type?rub.map((x,i)=>'<b>'+x+'</b><div class="row score">'+Array.from({length:max[i]*2+1},(_,j)=>button(j/2,'point('+i+','+j/2+')',r.points[i]===j/2)).join('')+'</div>').join('')+'<div class=check>'+['Job & importance','Skills & how they help','Community impact','Personal benefit','Relevant, specific examples'].map((x,i)=>'<label><input type=checkbox '+(r.check[i]?'checked':'')+' onchange="R().check['+i+']=this.checked;save()"> '+x+'</label>').join('')+'</div><details><summary>Rubric guide</summary>'+guide+'</details>':'')+
+'<textarea placeholder="Private notes" rows=2 oninput="R().note=this.value;save()">'+esc(r.note)+'</textarea><div class=row>'+button('Save & next','record()',true,busy())+button('Save','record(false)',false,busy())+'</div>'
+}
+const guide=['Very difficult to follow • Frequent pauses and weak links • Generally fluent with some pauses • Fluent, organised and well connected','Frequent errors hinder understanding • Frequent errors without impact • Some errors slightly affect meaning • Very few errors without impact','Unclear • Mostly clear with some mispronunciation • Clear, natural and consistently intelligible','No requirements • Half or less, or all without specific examples • All with relevant, specific examples'].map((s,i)=>'<b>'+rub[i]+'</b><p>'+s.split(' • ').map((x,j)=>j+' – '+x).join('<br>')+'</p>').join('')
+function dirty(){if(R().state==='Saved')R().state=R().drawn?'Done':'Edited'}
+function point(i,x){dirty();R().points[i]=x;save();scorePanel()}
+function restart(){if(confirm('Restart the same assignment with 30 seconds?')){R().state='Ready';phase='Ready';spin(true)}}
+function record(next=true){
+let r=R(),g=G();if(busy())return
+if(!r.type&&(total(r)===null||r.state==='Ready'))return alert('Complete a round and all four scores first.')
+if(r.type===0&&!r.drawn)return alert('Choose Pending to return this student to the queue.');if(r.type&&!confirm(types[r.type]+' • '+(total(r)??'No score')+' — Confirm?'))return
+r.state=r.type===4?(r.drawn?'Done':'Ready'):'Saved';save()
+if(next)addRound();else selectStudent(g.pos)
+$('status').textContent='Autosave on • '+g.rows.filter(x=>x.state==='Saved').length+' saved'
+}
+function setup(){if(busy())return alert('Finish the round first.')
+$('manage').innerHTML=db.groups.map((g,i)=>button(esc(g.title)+' · '+g.list.length+' รายชื่อ / '+g.rows.filter(r=>r.drawn).length+' รอบ','switchGroup('+i+')',i===db.index)).join(' ');if(!$('files').open)$('files').showModal()}
+function switchGroup(i){db.index=i;$('files').close();mode=2;selectStudent(G().pos)}
+function createGroup(rows=[],title){
+let name=uniqueTitle(title||$('sec').value.trim()||'Section '+(db.groups.length+1))
+db.groups.push(fromList(name,rows.map(([id,name],i)=>[id,name,'',i+1])));switchGroup(db.groups.length-1)}
+function download(name,b){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();let box=$('savebox');if(!box){box=document.createElement('div');box.id='savebox';document.body.append(box)}box.innerHTML='';a.textContent='↓ '+name;box.append(a);let close=document.createElement('button');close.textContent='×';close.onclick=()=>{URL.revokeObjectURL(a.href);box.remove()};box.append(close);let file=new File([b],name,{type:b.type});if(navigator.canShare?.({files:[file]})){let share=document.createElement('button');share.textContent='Share / Save to Files';share.onclick=()=>navigator.share({files:[file]}).catch(()=>{});box.append(share)}}
+function backup(){download('Spin-backup-'+Date.now()+'.json',new Blob([JSON.stringify(db)],{type:'application/json'}))}
+$('json').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text()).groups;if(!Array.isArray(a)||!a.length||!a.every(g=>Array.isArray(g.rows)&&(!g.list||validList(g.list)&&g.rows.every(r=>r.person==null||Number.isInteger(r.person)&&r.person>=0&&(g.list[r.person]||typeof r.home==='string'&&Number.isInteger(r.homeNo))))&&Number.isInteger(g.pos)&&g.rows?.[g.pos]&&g.rows.every(r=>Number.isInteger(r.n)&&jobs[r.n]&&Array.isArray(r.points)&&r.points.length===4&&r.points.every((x,i)=>x===null||Number.isFinite(x)&&x>=0&&x<=max[i])&&Array.isArray(r.check)&&Number.isInteger(r.type)&&types[r.type]&&['Ready','Started','Prepare','Speak','Done','Saved','Edited'].includes(r.state))))throw Error()
+let batch=Date.now();a.forEach(g=>{if(!g.list){g.list=g.rows.map((r,i)=>[r.id,r.name,'',i+1]);g.rows.forEach((r,i)=>r.person=i)}migrate(g);g.original=g.original||g.title;g.batch=batch+'-'+(g.batch||0);g.title=uniqueTitle(g.original+' (copy)');db.groups.push(g)});switchGroup(db.groups.length-a.length)}catch{alert('Invalid backup')}e.target.value=''}
+const enc=new TextEncoder(),dec=new TextDecoder(),u16=x=>[x&255,x>>>8&255],u32=x=>[...u16(x),...u16(x>>>16)]
+function zip(files){
+let data=[],dir=[],off=0,size=0,N=0
+for(let [path,xml] of Object.entries(files)){
+let name=enc.encode(path),b=enc.encode(xml),crc=-1
+for(let v of b){crc^=v;for(let i=0;i<8;i++)crc=crc>>>1^(crc&1?0xedb88320:0)}
+let h=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(b.length),...u32(b.length),...u16(name.length),0,0]
+let a=Uint8Array.from([80,75,3,4,...h,...name]),c=Uint8Array.from([80,75,1,2,20,0,...h,...Array(10).fill(0),...u32(off),...name])
+data.push(a,b);dir.push(c);size+=c.length;off+=a.length+b.length;N++}
+return new Blob([...data,...dir,Uint8Array.from([80,75,5,6,0,0,0,0,...u16(N),...u16(N),...u32(size),...u32(off),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+function excel(name,sheets){
+let f={},names=Object.keys(sheets),rels=arr=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+arr.map(([t,p],i)=>'<Relationship Id="r'+i+'" Type="'+rel+'/'+t+'" Target="'+p+'"/>').join('')+'</Relationships>'
+f['_rels/.rels']=rels([['officeDocument','xl/workbook.xml']])
+f['xl/workbook.xml']='<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+names.map((s,i)=>'<sheet name="'+s+'" sheetId="'+(i+1)+'" r:id="r'+i+'"/>').join('')+'</sheets></workbook>'
+f['xl/_rels/workbook.xml.rels']=rels([...names.map((_,i)=>['worksheet','worksheets/s'+i+'.xml']),['styles','styles.xml']])
+f['xl/styles.xml']='<styleSheet xmlns="'+ns+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF243E85"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+f['[Content_Types].xml']='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+[['workbook','sheet.main'],['styles','styles'],...names.map((_,i)=>['worksheets/s'+i,'worksheet'])].map(([p,t])=>'<Override PartName="/xl/'+p+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'+t+'+xml"/>').join('')+'</Types>'
+names.forEach((s,i)=>{let rows=sheets[s],cols=rows[0],col=j=>String.fromCharCode(65+j)
+f['xl/worksheets/s'+i+'.xml']='<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>'+cols.map((x,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+Math.min(60,Math.max(13,...rows.map(a=>String(a[j]??'').length+5),x==='Student Name'?36:x==='Student ID'?22:0))+'" customWidth="1" '+(x==='Student ID'?'style="2"':'')+'/>').join('')+'</cols><sheetData>'+rows.map((row,k)=>'<row r="'+(k+1)+'" ht="'+(k?19:26)+'" customHeight="1">'+row.map((x,j)=>x===null?'': '<c r="'+col(j)+(k+1)+'" s="'+(!k?1:cols[j]==='Student ID'?2:0)+'" '+(typeof x==='number'?'><v>'+x+'</v>':'t="inlineStr"><is><t>'+esc(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+col(cols.length-1)+rows.length+'"/></worksheet>'})
+download(name+'.xlsx',zip(f))}
+const headers=['No.','Student ID','Student Name','Section']
+function template(){excel('Roster',{Roster:[headers,...Array.from({length:45},(_,i)=>[i+1,'','',''])]})}
+function exportScores(){
+let g=G(),a=g.rows.filter(r=>!empty(r)),nums=attempts(g),all=history(g),done=a.filter(r=>r.state==='Saved'),sc=done.filter(r=>total(r)!==null),scores=sc.map(total),mean=v=>v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2):'',means=v=>rub.map((_,i)=>mean(v.filter(r=>!r.type).map(r=>r.points[i])))
+let unmatched=a.filter(r=>r.drawn&&r.person==null).length
+if(unmatched&&!confirm(unmatched+' รอบยังไม่ได้จับคู่ ต้องการส่งออกโดยคงช่องชื่อว่างไว้หรือไม่?'))return
+excel('Spin-'+g.title,{'Student Scores':[[...headers.slice(0,3),'Exam Section','Status','Role',...rub,'Total /10','Weighted /5','Notes','Round','Started (Bangkok)','Roster No.','Nickname','Matching','Home Section','Attempt'],...a.map(r=>{let i=g.rows.indexOf(r),ok=r.state==='Saved',t=ok?total(r):null;return [i+1,r.id,r.name,g.title,ok?types[r.type]:r.state,r.drawn?jobs[r.n][0]:'',...(ok&&!r.type?r.points:['','','','']),t,t===null?null:t/2,r.note,ticket(i),when(r),r.person==null?'':r.homeNo,r.nick||'',r.person!=null?'Matched':r.drawn?'Match later':'Unassigned',r.home||'',nums.get(r)||'']})],
+'Roster':[['Roster No.','Student ID','Full name','Nickname','Round','Status','Total /10','Weighted /5','Home Section','Exam Section','Attempt','Role','Started (Bangkok)'],...g.list.flatMap(([id,name,nick,no],j)=>{
+let k=identity({home:source(g),person:j,id,name,nick}),entries=all.filter(({r})=>identity(r)===k)
+if(!entries.length)return [[no,id,name,nick,'','No match','','',source(g)]]
+return entries.map(({r,i,h})=>{let t=r.state==='Saved'?total(r):null;return [no,id,name,nick,ticket(i),r.state==='Saved'?types[r.type]:r.state,t,t==null?null:t/2,source(g),h.title,nums.get(r)||'',r.drawn?jobs[r.n][0]:'',when(r)]})})],
+'Class Summary':[['Metric','Value','Distribution'],['Enrolled',g.list.length],['Rounds drawn here',a.filter(r=>r.drawn).length],['Unmatched rounds',unmatched],['Scored',sc.length],['Absent',done.filter(r=>r.type===3).length],['Pending',a.length-done.length],['Mean per scored round',mean(scores)],['Highest',scores.length?Math.max(...scores):''],['Lowest',scores.length?Math.min(...scores):''],...means(sc).map((x,i)=>[rub[i]+' mean',x]),...[0,2,4,6,8].map(i=>{let k=scores.filter(x=>x>=i&&(i===8||x<i+2)).length;return ['Score '+i+' – '+(i===8?10:i+1.5),k,'▰'.repeat(k)]})],
+'Topic Distribution':[['Role','Drawn','Scored','Mean /10',...rub],...jobs.map(([x],i)=>{let v=sc.filter(r=>r.drawn&&r.n===i);return [x,a.filter(r=>r.n===i&&r.drawn).length,v.length,mean(v.map(total)),...means(v)]})]})}
+async function importRows(buf){
+let v=new DataView(buf),p=buf.byteLength-22,entries={}
+while(p>=0&&v.getUint32(p,true)!==0x06054b50)p--
+if(p<0)throw Error('Invalid workbook')
+let len=v.getUint16(p+10,true);p=v.getUint32(p+16,true)
+while(len--){let l=v.getUint16(p+28,true),name=dec.decode(buf.slice(p+46,p+46+l)),o=v.getUint32(p+42,true),q=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true)
+entries[name]=[v.getUint16(p+10,true),buf.slice(q,q+v.getUint32(p+20,true))];p+=46+l+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+async function read(path){let [m,b]=entries[path];if(m)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();return new DOMParser().parseFromString(dec.decode(b),'application/xml')}
+let book=await read('xl/workbook.xml'),id=book.querySelector('sheet').getAttributeNS(rel,'id'),links=await read('xl/_rels/workbook.xml.rels'),path=[...links.querySelectorAll('Relationship')].find(x=>x.getAttribute('Id')===id).getAttribute('Target'),sheet=await read(path.startsWith('/')?path.slice(1):'xl/'+path),ss=entries['xl/sharedStrings.xml']?[...(await read('xl/sharedStrings.xml')).querySelectorAll('si')].map(x=>x.textContent):[]
+let rows=[...sheet.querySelectorAll('row')].map(row=>{let a=['','','',''];for(let c of row.querySelectorAll('c')){let i=c.getAttribute('r').charCodeAt(0)-65,t=c.getAttribute('t'),x=c.querySelector('v')?.textContent||'';a[i]=(t==='s'?ss[+x]:t==='inlineStr'?c.querySelector('is')?.textContent||'':x).trim()}return a})
+if(rows.shift().slice(0,4).join('|')!==headers.join('|'))throw Error('Use the Excel template headers.')
+rows=rows.filter(a=>a[1]||a[2]);if(!rows.length||new Set(rows.map(a=>a[3]).filter(Boolean)).size>1)throw Error('Use one section with at least one name or ID.')
+let ids=rows.map(x=>x[1]).filter(Boolean);if(new Set(ids).size!==ids.length)throw Error('Duplicate IDs')
+return rows}
+$('xlsx').onchange=async e=>{try{let rows=await importRows(await e.target.files[0].arrayBuffer());createGroup(rows.map(a=>a.slice(1,3)),rows.find(a=>a[3])?.[3])}catch(x){alert('Import failed. '+x.message)}e.target.value=''}
+let showing=false
+function validList(a){return Array.isArray(a)&&a.every(x=>Array.isArray(x)&&x.length===4&&x.slice(0,3).every(v=>typeof v==='string')&&Number.isInteger(x[3]))}
+$('classes').onchange=async e=>{try{
+let files=JSON.parse(await e.target.files[0].text())
+if(!Array.isArray(files)||!files.length||!files.every(x=>typeof x[0]==='string'&&validList(x[1])))throw Error()
+let first=db.groups.length
+for(let [title,list] of files){if(db.groups.some(g=>g.title===title))continue;db.groups.push(fromList(title,list))}
+if(first===db.groups.length)return alert('รายชื่อชุดนี้มีอยู่แล้ว เลือก Section ได้เลย')
+db.index=first;save();setup()
+}catch{alert('เลือก Classes.json สำหรับฐานรายชื่อ หรือ Load results สำหรับไฟล์ผลสอบ')}finally{e.target.value=''}}
+function ticket(i){return 'R'+String(i+1).padStart(3,'0')}
+function when(r){return r.stamp?new Date(r.stamp).toLocaleString('en-GB',{timeZone:'Asia/Bangkok',hour12:false}):''}
+function normalize(x){return String(x).normalize('NFC').toLowerCase().replace(/[\s-]/g,'')}
+function hits(g,q){let key=normalize(q);return g.list.map((v,i)=>({v,i})).filter(({v})=>v.slice(0,3).some(x=>normalize(x).includes(key))||String(v[3])===key)}
+
+function source(h){return h.original||h.title}
+function possible(g){return db.groups.map((h,j)=>({h,j})).filter(({h})=>h.list.length&&(h.batch===g.batch||g.batch&&!h.batch&&!db.groups.some(t=>t.batch===g.batch&&source(t)===source(h))))}
+function choices(){
+let g=G(),q=$('find').value,scope=$('scope').value,all=history(g),items=possible(g).filter(({j})=>scope==='all'||j===+scope)
+items.sort((a,b)=>Number(b.h===g)-Number(a.h===g))
+$('choices').innerHTML=items.flatMap(({h,j})=>hits(h,q).map(({v:[id,name,nick,no],i})=>{
+let k=identity({home:source(h),person:i,id,name,nick}),used=all.filter(({r})=>r.drawn&&identity(r)===k).length
+return button(esc(source(h)+' · #'+no+' · '+(name||nick)+' '+(name&&nick?'('+nick+')':'')+' · '+(id||'ไม่มีรหัส')+(used?' • สอบแล้ว '+used+' รอบ':'')),'assignPerson('+i+','+j+')',identity(R())===k)
+})).join('')||'<small>ไม่พบรายชื่อ • ลองเลือกทุก Section หรือโหลด Classes.json</small>'}
+function assignPerson(i,j=db.index){
+let g=G(),r=R(),h=db.groups[j]
+if(busy()||showing||!g)return
+let [id,name,nick,no]=h.list[i]||['','','',''],home=i==null?'':source(h)
+if(i!=null){
+let different=id&&db.groups.some(other=>other!==h&&other.list.some(x=>x[0]===id&&x[1]!==name))
+if(!confirm((different?'⚠ รหัสนี้มีชื่ออื่นในอีกห้อง ตรวจชื่อก่อนยืนยัน\n':'')+'สอบที่ '+g.title+' • '+ticket(g.pos)+'\nต้นสังกัด '+home+' • #'+no+' '+name+' '+nick+'\n'+(id||'ไม่มีรหัส')+'\nยืนยันการจับคู่รอบนี้?'))return
+}else if(!confirm('ยกเลิกการจับคู่โดยคงคะแนนและข้อมูลรอบเดิม?'))return
+Object.assign(r,{id,name,nick,person:i,home,homeNo:no});save();render()
+}
+
+function examInfo(g,r){
+let pending=g.rows.map((x,i)=>x.drawn&&x.person==null?i:-1).filter(i=>i>=0)
+let locked=busy(),nums=attempts(g)
+return '<div class=tag>'+esc(g.title)+'　·　'+g.rows.filter(x=>x.state==='Saved').length+' saved · '+g.list.length+' รายชื่อ</div>'+
+'<div class=row>'+button('+ รอบใหม่','addRound()',true,locked||empty(r))+(r.drawn?button('สอบซ้ำ','addRound(true)',false,locked):'')+'</div>'+
+'<select id=picker onchange="selectStudent(this.value)" '+(locked?'disabled':'')+'>'+g.rows.map((x,i)=>'<option value='+i+' '+(g.pos===i?'selected':'')+'>'+esc(ticket(i)+' • '+(x.name||x.nick||x.id||'Match later')+(x.home?' · '+x.home:'')+(nums.has(x)?' · ครั้งที่ '+nums.get(x):'')+' • '+x.state+' '+when(x))+'</option>').join('')+'</select>'+
+'<div class=match><div class=row><b>'+ticket(g.pos)+'</b><span>'+esc(r.person==null?'ไม่ระบุชื่อ • เริ่มสอบได้ทันที':r.home+' · '+(r.name||r.nick||'')+' '+r.id+(nums.has(r)?' · ครั้งที่ '+nums.get(r):''))+'</span>'+(r.person!=null?button('Unlink','assignPerson(null)',false,locked):'')+'</div><small>'+esc(when(r))+'</small>'+
+'<select id=scope onchange="choices()" '+(locked?'disabled':'')+'><option value=all>ค้นหาทุก Section</option>'+possible(g).map(({h,j})=>'<option value='+j+'>'+esc(h.title)+'</option>').join('')+'</select><input id=find type=search autocomplete=off placeholder="รหัส / ชื่อ / ชื่อเล่น / เลขที่ (ไม่บังคับ)" oninput="choices()" onfocus="choices()" '+(locked?'disabled':'')+'><div id=choices></div></div>'+
+'<div class=row><span class=amber>รอจับคู่ '+pending.length+' รอบ</span>'+pending.map(i=>button(ticket(i),'selectStudent('+i+')',g.pos===i,locked)).join('')+'</div><hr><div class=row>'+button('↓ Results Excel','exportScores()',true,locked)+button('Backup section','oneBackup()',false,locked)+button('Load results',"$('json').click()",false,locked)+'</div><p class=muted>Mirror • ต่อสายหลังเข้า Present และหยุดแสดงผลก่อนเปิดคะแนน</p>'
+}
+function oneBackup(){download('Session-'+G().title+'-'+Date.now()+'.json',new Blob([JSON.stringify({groups:[G()],index:0})],{type:'application/json'}))}
+function present(){if(mode===2&&!G())return setup();showing=true;document.body.classList.add('showing');render();navigator.wakeLock?.request('screen').then(l=>window.wake=l).catch(()=>{})}
+function leave(){if(!confirm('ตัดการเชื่อมต่อจอหรือปิดการฉายภาพแล้วใช่ไหม? หน้าถัดไปมีข้อมูลส่วนตัวและคะแนน'))return;showing=false;window.wake?.release();document.body.classList.remove('showing');$('screen').innerHTML='';render()}
+function nextRound(){
+if(busy())return
+if(mode!==2)return reset()
+addRound()
+}
+function presentBar(){
+let exam=mode===2,run=['Prepare','Speak'].includes(phase)
+$('bar').innerHTML=(exam?'<b>'+ticket(G().pos)+'</b>':'')+(phase==='Ready'?button('Spin','spin()',true):run?button(paused?'Resume':'Pause','pause()')+button('Finish',"if(confirm('End this round?'))finish()"):busy()?'':button('Next round','nextRound()',true))+
+(!exam&&phase==='Study'?pages.map((x,i)=>button(x,'showTab('+i+')',tab===i)).join(''):'')+button('Exit presentation','leave()',false,busy())
+}
+function removeLocal(){
+if(!confirm('ดาวน์โหลด Backup และตรวจไฟล์แล้วหรือยัง? การล้างจะลบข้อมูลสอบทุกห้องที่บันทึกในเบราว์เซอร์เครื่องนี้ ไฟล์ต้นฉบับจะยังอยู่'))return
+if(prompt('พิมพ์ CLEAR เพื่อยืนยัน')!=='CLEAR')return
+try{localStorage.removeItem(key)}catch{}
+db={index:0,groups:libraryData.map(([title,rows])=>fromList(title,rows))}
+$('files').close();$('savebox')?.remove();mode=0;reset()
+}
+
+render()
+</script></html>
