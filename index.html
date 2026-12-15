@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volunteer Spin 3.1 • Neon Studio</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volunteer Spin 3.1.1 • Neon Studio</title>
 <style id="css">
 *{box-sizing:border-box}body{margin:0;background:#080f22;color:#eef5ff;font:15px/1.46 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit;background:#192744;border:1px solid #334567;border-radius:9px;padding:8px 12px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#58e3ff;background:#223c65}button:disabled{opacity:.4;cursor:default}.on,.primary{background:#72eaff!important;color:#031739;border-color:#72eaff;font-weight:750}.primary{padding:11px 23px}header,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{padding:15px 3%;border-bottom:1px solid #243350;background:#0d152b}strong{font-weight:900;letter-spacing:-.04em;font-size:20px}i{font-style:normal;color:#65e7ff}small,label,.muted{color:#a9bddc;font-size:13px}.push{margin-left:auto}main{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:20px auto;width:94%;max-width:1500px}article,aside,dialog{border:1px solid #253655;background:#101b34;border-radius:18px;padding:18px;min-width:0}article{margin-bottom:14px}aside{align-self:start}h2,h3,p{margin:0 0 10px}h3{font-size:16px}hr{border:0;border-top:1px solid #2a3957;margin:15px 0}textarea{width:100%;resize:vertical}dialog{color:white;width:min(660px,96vw)}dialog::backdrop{background:#020518ce}details{margin:10px 0}summary{cursor:pointer;color:#84e4ff}#preview{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #334a84;margin:13px 0}.studio{container-type:size;width:100%;height:100%;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 89%,#286fff,transparent 53%),linear-gradient(#010923,#092173 68%,#010838 79%,#132eb3 81%,#020834 85%,#1042b4);font-family:Arial,sans-serif;color:white}
 .studio:before,.studio:after{content:'';position:absolute;inset:0;background:conic-gradient(from 155deg at 42% -14%,transparent 8deg,#3bcaff80 20deg,transparent 31deg,#156aff66 50deg,transparent 64deg),linear-gradient(90deg,transparent 3%,#8462ff 4%,#2959fc55 5%,transparent 7%,transparent 14%,#229effaa 15%,transparent 16%);mask-image:linear-gradient(transparent 5%,black 34%,black 75%,transparent 81%)}.studio:after{transform:scaleX(-1)}.floor{position:absolute;left:11%;width:78%;height:14%;bottom:3%;border-radius:50%;box-shadow:0 -0.5cqh 1cqh cyan,0 0 4cqh #79ceff,inset 0 0 5cqh #4f76ff;background:#111c69a1}
@@ -7,10 +7,10 @@
 button,input,select{min-height:44px;touch-action:manipulation}body{background:radial-gradient(ellipse at top left,#17235a,transparent 50%),#080e20}header{position:relative}.match{padding:12px;background:#08152c;border-radius:12px;margin:10px 0}.match input{font-size:16px;width:100%}#choices{max-height:210px;overflow:auto}#choices button{display:block;width:100%;margin-top:5px;text-align:left}.amber{color:#ffc676}.tag{letter-spacing:1.2px}.big{font-size:20px;font-weight:800}#project{display:none}body.showing>header,body.showing>main,body.showing>dialog{display:none!important}body.showing #project{display:flex;position:fixed;inset:0;flex-direction:column;background:#030922}#screen{flex:1;min-height:0}#bar{padding:8px 14px;justify-content:center;background:#071333}#bar button{font-size:14px}#bar b{font-variant-numeric:tabular-nums;color:#82eaff}.studio .cue{font-size:3.2cqh}.score button{min-height:44px}#manage button{margin:3px}dialog{max-height:90dvh;overflow:auto}#picker{width:100%;margin:10px 0}.check label{padding:4px}#notice{color:#ffd17a}.hero{background:linear-gradient(100deg,#1a3885,#56259b);border-color:#9264ff}#savebox{position:fixed;bottom:2%;right:3%;background:#183259;border:1px solid #77dfff;border-radius:12px;padding:14px;z-index:9}body.showing #savebox{display:none}#savebox a{color:#fff}
 @media(min-width:880px) and (max-width:1190px){main{width:97%;gap:10px;grid-template-columns:1fr 1.15fr}article,aside{padding:12px}.check{display:grid;grid-template-columns:1fr 1fr}header{padding:10px}.score button{padding:4px}}
 </style>
-<header><strong><i>Ⅴ</i> VOLUNTEER SPIN</strong><small>English II / Unit 1 · v3.1</small><div class="push row" id="tabs"></div><button class=hero onclick="present()">▣ Present · ต่อสาย</button><button onclick="openScreen()">2nd window</button><button onclick="setup()">Sections & files</button></header>
+<header><strong><i>Ⅴ</i> VOLUNTEER SPIN</strong><small>English II / Unit 1 · v3.1.1</small><div class="push row" id="tabs"></div><button class=hero onclick="present()">▣ Present · ต่อสาย</button><button onclick="openScreen()">2nd window</button><button onclick="setup()">Sections & files</button></header>
 <div id=project><div id=screen></div><div class=row id=bar></div></div><main><div><article><div class="row"><div class="tag" id="label"></div><small class="push" id="linkState"></small></div><div id="preview"></div><div class="row" id="controls"></div><hr><div class="row"><label><input type=checkbox id="sound" checked> Sound</label><small id="status"></small><button class="push" onclick="full()">Full screen ↗</button></div><div id="warn"></div></article><article id="info"></article></div><aside id="side"></aside></main>
 <dialog id="files"><button style="float:right" onclick="$('files').close()">Close</button><h2>Sections & files</h2><button onclick="removeLocal()">Clear device data</button><p class=muted>เลือกห้องก่อนต่อสาย • เลขรอบสอบแยกจากเลขที่นักศึกษา</p><div id="manage"></div><hr>
-<button class=primary onclick="$('classes').click()">Load Classes.json</button><input hidden id=classes type=file accept=".json,application/json"> <button onclick="$('json').click()">Load results</button><p class=muted>โหลดผลจากไฟล์ Backup (.json) เป็นสำเนาใหม่ • Excel สำหรับรายงาน</p>
+<button class=primary onclick="$('classes').click()">Load Classes.json</button><small> เพิ่มห้องหรืออัปเดตรายชื่อเดิม</small><input hidden id=classes type=file accept=".json,application/json"> <button onclick="$('json').click()">Load results</button><p class=muted>โหลดผลจากไฟล์ Backup (.json) เป็นสำเนาใหม่ • Excel สำหรับรายงาน</p>
 <hr><h3>New section</h3><div class="row"><input id="sec" placeholder="Section name"><button onclick="createGroup()">Create</button></div><p class="muted">เริ่มห้องเปล่าได้ทันที • ไม่จำกัดรอบ • เลือกรายชื่อจากห้องอื่นได้</p>
 <div class="row"><button onclick="template()">↓ Excel template</button><button onclick="$('xlsx').click()">Import .xlsx</button><input type=file hidden id=xlsx accept=".xlsx"></div><small>First sheet • No. / Student ID / Student Name / Section • one section per file</small>
 <hr><div class="row"><button onclick="backup()">↓ Backup all (.json)</button><button onclick="$('json').click()">Restore copy</button><input hidden type=file id=json accept=".json"></div><p class=muted>เก็บข้อมูลในเบราว์เซอร์เครื่องนี้ ควรสำรองหลังสอบทุกคาบและก่อนย้ายไฟล์ ใช้ข้อมูลบนเครื่องส่วนตัวที่มีรหัสผ่าน</p></dialog>
@@ -93,7 +93,7 @@ if(w)body=wheel()
 else if(phase==='Study')body='<div class=core><div class=role>'+jobs[n][1]+' '+jobs[n][0]+'</div><div class=lesson>'+lesson(n,tab)+'</div></div>'
 else if(timed)body='<div class=core><i>'+(paused?'PAUSED':phase==='Prepare'?'PREPARE':'SPEAK NOW')+'</i><div class=role>'+jobs[n][0]+'</div><div class=ring><b></b></div>'+(mode===1&&hints?'<div style="font-size:3.4cqh">Job & importance　•　Skills　•　Community　•　Personal benefits</div>':'')+'</div>'
 else body='<div class=core><div class=role>'+(phase==='Done'?'Time’s up!':'Thank you!')+'</div>Thank you for sharing.</div>'
-for(let t of targets()){t.innerHTML='<div class="studio '+(w?'':'quiet')+'"><div class=brand><b> VOLUNTEER SPIN</b><span>English II / Unit 1 · v3.1</span></div>'+body+'</div>';if(w){t.querySelector('.hub').onclick=spin;if(phase==='Reveal')t.querySelectorAll('.disc span')[n].style.cssText+=';color:#fff9a8;text-shadow:0 0 2cqh #fff'}}
+for(let t of targets()){t.innerHTML='<div class="studio '+(w?'':'quiet')+'"><div class=brand><b> VOLUNTEER SPIN</b><span>English II / Unit 1 · v3.1.1</span></div>'+body+'</div>';if(w){t.querySelector('.hub').onclick=spin;if(phase==='Reveal')t.querySelectorAll('.disc span')[n].style.cssText+=';color:#fff9a8;text-shadow:0 0 2cqh #fff'}}
 updateVisual()
 }
 function updateVisual(){for(let t of targets()){let d=t.querySelector('.disc'),ring=t.querySelector('.ring');if(d){d.style.transform='rotate('+angle+'deg)';d.style.setProperty('--counter',-angle+'deg')};if(ring){let s=Math.ceil(left/1000);ring.style.setProperty('--v',left/(phase==='Prepare'?300:600)+'%');ring.style.setProperty('--t',phase==='Prepare'?'#67bcff':s>15?'#45ebd4':s>5?'#ffcf65':'#ff9556');ring.firstChild.textContent=s===60?'01:00':'00:'+String(s).padStart(2,'0')}}}
@@ -223,10 +223,36 @@ function validList(a){return Array.isArray(a)&&a.every(x=>Array.isArray(x)&&x.le
 $('classes').onchange=async e=>{try{
 let files=JSON.parse(await e.target.files[0].text())
 if(!Array.isArray(files)||!files.length||!files.every(x=>typeof x[0]==='string'&&validList(x[1])))throw Error()
-let first=db.groups.length
-for(let [title,list] of files){if(db.groups.some(g=>g.title===title))continue;db.groups.push(fromList(title,list))}
-if(first===db.groups.length)return alert('รายชื่อชุดนี้มีอยู่แล้ว เลือก Section ได้เลย')
-db.index=first;save();setup()
+let next=JSON.parse(JSON.stringify(db)),first=next.groups.length,updates=[],byNick=[],added=0
+if(new Set(files.map(x=>x[0])).size!==files.length)throw Error()
+for(let [title,list] of files){
+let g=next.groups.find(h=>!h.batch&&h.title===title)
+if(!g){next.groups.push(fromList(title,list));added+=list.length;continue}
+if(JSON.stringify(g.list)===JSON.stringify(list))continue
+let used=new Set(),mapping=[]
+for(let [id,name,nick,no] of g.list){
+let matches=list.map((v,i)=>({v,i})).filter(({v})=>id?v[0]===id:nick?v[2]===nick:!name&&!v[0]&&!v[1]&&!v[2]&&v[3]===no)
+if(matches.length!==1||used.has(matches[0].i))return alert('รายชื่อเดิมใน '+title+' จับคู่ไม่ครบหรือซ้ำกัน จึงยังไม่เปลี่ยนข้อมูล')
+let {v,i}=matches[0]
+if(!id&&nick&&v[0])byNick.push(title+' · '+nick+' → '+v[0]+' '+v[1])
+mapping.push(i);used.add(i)
+}
+for(let host of next.groups)if(!host.batch)for(let r of host.rows){
+if(r.home!==title||r.person==null)continue
+let prev=g.list[r.person]
+if(!prev||identity(r)!==identity({home:title,person:r.person,id:prev[0],name:prev[1],nick:prev[2]}))return alert('ตรวจสอบการจับคู่เดิมใน '+title+' ก่อนอัปเดต')
+let person=mapping[r.person],[id,name,nick,homeNo]=list[person]
+Object.assign(r,{id,name,nick,homeNo,person})
+}
+added+=list.length-g.list.length
+updates.push(title+' · '+g.list.length+' → '+list.length)
+g.list=list
+}
+if(first===next.groups.length&&!updates.length)return alert('รายชื่อเป็นปัจจุบันแล้ว')
+if(updates.length&&!confirm(['อัปเดตรายชื่อโดยเก็บรอบสอบและคะแนนเดิม',...updates,'เพิ่ม '+added+' รายการ',...(byNick.length?['โปรดตรวจการจับคู่จากชื่อเล่นเดิม',...byNick]:[]),'ยืนยันการอัปเดต?'].join('\n')))return
+if(next.groups.length>first)next.index=first
+try{localStorage.setItem(key,JSON.stringify(next))}catch{return alert('บันทึกไม่ได้ จึงยังไม่เปลี่ยนรายชื่อ โปรดตรวจพื้นที่จัดเก็บ')}
+db=next;mode=2;selectStudent(G().pos);setup()
 }catch{alert('เลือก Classes.json สำหรับฐานรายชื่อ หรือ Load results สำหรับไฟล์ผลสอบ')}finally{e.target.value=''}}
 function ticket(i){return 'R'+String(i+1).padStart(3,'0')}
 function when(r){return r.stamp?new Date(r.stamp).toLocaleString('en-GB',{timeZone:'Asia/Bangkok',hour12:false}):''}
